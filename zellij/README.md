@@ -21,19 +21,26 @@ A modal, conflict-free Zellij configuration designed specifically for Neovim use
 
 ## Keybindings Reference
 
+### Direct Pane Navigation (Locked & Normal Modes)
+| Key | Action |
+| :--- | :--- |
+| `Ctrl + Left` | Move focus or tab left |
+| `Ctrl + Right` | Move focus or tab right |
+| `Ctrl + Down` | Move focus down |
+| `Ctrl + Up` | Move focus up |
+
 ### Leader & Passthrough
 | Key | Action |
 | :--- | :--- |
-| `Ctrl + a` then `Ctrl + a` | Send literal `Ctrl + a` to Neovim (e.g. increment number) |
-| `Ctrl + a` then `Esc` / `q` / `Ctrl + c` | Cancel leader and return to Neovim |
+| `Ctrl + a` then `Ctrl + a` | Send literal `Ctrl + a` to Neovim (e.g. increment number) |\n| `Ctrl + a` then `Esc` / `q` / `Ctrl + c` | Cancel leader and return to Neovim |
 
-### Pane Focus (hjkl / Arrows)
+### Pane Focus (hjkl / Arrows in Leader Mode)
 | Key | Action |
 | :--- | :--- |
-| `Ctrl + a` then `h` / `Left` | Focus pane to the left |
-| `Ctrl + a` then `j` / `Down` | Focus pane below |
-| `Ctrl + a` then `k` / `Up` | Focus pane above |
-| `Ctrl + a` then `l` / `Right` | Focus pane to the right |
+| `Ctrl + a` then `h` / `Left` / `Ctrl + Left` | Focus pane to the left |
+| `Ctrl + a` then `j` / `Down` / `Ctrl + Down` | Focus pane below |
+| `Ctrl + a` then `k` / `Up` / `Ctrl + Up` | Focus pane above |
+| `Ctrl + a` then `l` / `Right` / `Ctrl + Right` | Focus pane to the right |
 
 ### Moving Panes
 | Key | Action |

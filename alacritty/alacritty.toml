@@ -90,6 +90,12 @@ key    = "Back"
 mods   = "Control"
 chars  = "\u0017"
 
+# Ctrl+/ sends ASCII 0x1f (\u001f / <C-_>) so Neovim/LazyVim toggles the terminal
+[[keyboard.bindings]]
+key    = "Slash"
+mods   = "Control"
+chars  = "\u001f"
+
 # Ctrl+V to paste
 [[keyboard.bindings]]
 key    = "V"

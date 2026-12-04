@@ -3,41 +3,25 @@
 -- Add any additional keymaps here
 
 -- -----------------------------------------------------------------------------
--- Seamless Navigation between Neovim splits & Zellij panes
--- Works across Windows, WSL, and Linux (auto-detects zellij or zellij.exe)
+-- Focus Explorer Window (<leader>ae)
+-- Jumps focus to Snacks right-docked explorer (opens it if closed;
+-- if already inside explorer, switches focus back to previous code window)
 -- -----------------------------------------------------------------------------
-local function get_zellij_bin()
-  if vim.fn.executable("zellij") == 1 then
-    return "zellij"
-  elseif vim.fn.executable("zellij.exe") == 1 then
-    return "zellij.exe"
-  end
-  return nil
-end
+vim.keymap.set("n", "<leader>ae", function()
+  local Snacks = require("snacks")
+  local explorer = Snacks.picker.get({ source = "explorer" })[1]
 
-local function nav(short_dir, zellij_dir)
-  local cur_win = vim.api.nvim_get_current_win()
-  vim.cmd("wincmd " .. short_dir)
-  local new_win = vim.api.nvim_get_current_win()
-
-  -- If the window didn't change, we've reached the boundary of Neovim:
-  -- send focus command to the adjacent Zellij pane
-  if cur_win == new_win then
-    local bin = get_zellij_bin()
-    if bin then
-      vim.fn.system(bin .. " action move-focus " .. zellij_dir)
+  if not explorer then
+    Snacks.explorer()
+  elseif explorer:is_focused() then
+    vim.cmd("wincmd p")
+  else
+    if type(explorer.focus) == "function" then
+      explorer:focus()
+    elseif explorer.layout and explorer.layout.wins and explorer.layout.wins[1] then
+      vim.api.nvim_set_current_win(explorer.layout.wins[1])
+    else
+      Snacks.explorer()
     end
   end
-end
-
--- Normal mode keymaps
-vim.keymap.set("n", "<C-h>", function() nav("h", "left") end, { desc = "Navigate Left (Zellij/Split)", silent = true })
-vim.keymap.set("n", "<C-j>", function() nav("j", "down") end, { desc = "Navigate Down (Zellij/Split)", silent = true })
-vim.keymap.set("n", "<C-k>", function() nav("k", "up") end, { desc = "Navigate Up (Zellij/Split)", silent = true })
-vim.keymap.set("n", "<C-l>", function() nav("l", "right") end, { desc = "Navigate Right (Zellij/Split)", silent = true })
-
--- Terminal mode keymaps
-vim.keymap.set("t", "<C-h>", function() nav("h", "left") end, { desc = "Navigate Left (Zellij/Split)", silent = true })
-vim.keymap.set("t", "<C-j>", function() nav("j", "down") end, { desc = "Navigate Down (Zellij/Split)", silent = true })
-vim.keymap.set("t", "<C-k>", function() nav("k", "up") end, { desc = "Navigate Up (Zellij/Split)", silent = true })
-vim.keymap.set("t", "<C-l>", function() nav("l", "right") end, { desc = "Navigate Right (Zellij/Split)", silent = true })
+end, { desc = "Focus Explorer", silent = true })
