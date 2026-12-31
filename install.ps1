@@ -83,4 +83,31 @@ if (Get-Command git -ErrorAction SilentlyContinue) {
     Write-Host "[OK] Configured Git include -> $gitConfigPath" -ForegroundColor Green
 }
 
+# 9. Windows Terminal (settings.json only; keep state.json out of dotfiles)
+$wtTargets = @(
+    "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json",
+    "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminalPreview_8wekyb3d8bbwe\LocalState\settings.json"
+)
+$wtSource = "$dotfiles\windows-terminal\settings.json"
+foreach ($wtTarget in $wtTargets) {
+    $wtDir = Split-Path -Parent $wtTarget
+    if (-not (Test-Path $wtDir)) { continue }
+    if (Test-Path $wtTarget) {
+        $item = Get-Item $wtTarget
+        if (-not ($item.Attributes -match "ReparsePoint")) {
+            $backup = "${wtTarget}.backup_$(Get-Date -Format 'yyyyMMddHHmmss')"
+            Copy-Item $wtTarget $backup -Force
+            Write-Host "Backed up existing Windows Terminal settings to $backup" -ForegroundColor Yellow
+        }
+        Remove-Item $wtTarget -Force
+    }
+    New-Item -ItemType SymbolicLink -Path $wtTarget -Target $wtSource -ErrorAction SilentlyContinue | Out-Null
+    if (-not (Test-Path $wtTarget)) {
+        Copy-Item $wtSource $wtTarget -Force
+        Write-Host "[OK] Copied Windows Terminal settings -> $wtTarget (run as Admin or enable Developer Mode to symlink)" -ForegroundColor Yellow
+    } else {
+        Write-Host "[OK] Linked Windows Terminal settings -> $wtSource" -ForegroundColor Green
+    }
+}
+
 Write-Host "`nAll dotfiles successfully linked!" -ForegroundColor Green

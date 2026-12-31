@@ -105,7 +105,7 @@ keybinds clear-defaults=true {
 
         // Buffer & Scrollback
         bind "Ctrl l" { Clear; SwitchToMode "locked"; }
-        bind "f" "e" { EditScrollback { ansi true; }; SwitchToMode "locked"; }
+        bind "f" "e" { EditScrollback; SwitchToMode "locked"; }
         bind "/" { SwitchToMode "EnterSearch"; SearchInput 0; }
         bind "Ctrl d" "d" "[" { SwitchToMode "Scroll"; }
 
@@ -197,7 +197,7 @@ keybinds clear-defaults=true {
         bind "Ctrl b" "PageUp"   { PageScrollUp; }
         bind "G" { ScrollToBottom; }
         bind "g" { ScrollToTop; }
-        bind "s" "f" "e" { EditScrollback { ansi true; }; SwitchToMode "locked"; }
+        bind "s" "f" "e" { EditScrollback; SwitchToMode "locked"; }
     }
 
     // -------------------------------------------------------------------------
@@ -228,7 +228,7 @@ keybinds clear-defaults=true {
         bind "Ctrl b" { PageScrollUp; }
         bind "G" { ScrollToBottom; }
         bind "g" { ScrollToTop; }
-        bind "s" "f" "e" { EditScrollback { ansi true; }; SwitchToMode "locked"; }
+        bind "s" "f" "e" { EditScrollback; SwitchToMode "locked"; }
     }
 }
 
